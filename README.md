@@ -15,7 +15,7 @@ No figure in this README is hand-typed.
 ## What's here
 
 ```
-runs/       67 per-turn agent traces (JSONL), one line per event,
+runs/       15 per-turn agent traces (JSONL), one line per event,
             grouped by study run. Each run dir carries its own
             contract.yaml and meta.json.
 contracts/  the study contracts — exact goals, models, cells, injected files
@@ -28,8 +28,13 @@ execution mode.
 
 ## Findings
 
-**67 real-mode traces. 3 hit `failed to parse project file`, 15 occurrences
-total. The worst single run hit it 11 times.**
+**Scope.** These are the **3 study runs in which the error occurred**, selected
+from a larger corpus of 67 real-mode traces across 13 runs. The 10 runs with
+zero occurrences are omitted for size — so the ratio below is *within these
+runs*, not a base rate. Corpus-wide it was 3 traces out of 67.
+
+**15 real-mode traces here. 3 hit `failed to parse project file`, 15
+occurrences total. The worst single run hit it 11 times.**
 
 | occurrences | model | cell |
 |---|---|---|
@@ -73,8 +78,8 @@ stated here rather than left for you to find.
 ## Two things deliberately kept separate
 
 **1. `failed to parse project file` vs `Failed to parse SQL`.** These are
-different failures with different causes. This repo also contains 19 traces
-with 33 SQL-parse occurrences — **not** part of issue #369, reported only so
+different failures with different causes. This repo also contains 3 traces
+with 5 SQL-parse occurrences — **not** part of issue #369, reported only so
 the numbers reconcile. An earlier internal count merged the two classes and
 overstated #369 by 5×; the script now reports them separately and refuses to
 combine them.
@@ -96,9 +101,12 @@ refuses to run if it finds any non-real trace.
   internally consistent — note that Gemini traces embed an opaque
   `__thought__` reasoning signature inside `tool_call_id`. It is provider data,
   not a credential.
-- **Small n.** 3 affected traces out of 67. This documents that the failure
-  mode exists and is recoverable-in-principle, not how often it occurs in
-  normal use.
+- **Small n.** 3 affected traces out of 67 corpus-wide. This documents that
+  the failure mode exists, not how often it occurs in normal use.
+- **Trace format.** Each `tool_call` is followed by its `tool_result` sharing
+  the same `turn` and `tool_call_id`. The tool `name` is repeated on both so a
+  result record is interpretable on its own — that repetition is deliberate,
+  not duplicated data.
 
 ## Contact
 
