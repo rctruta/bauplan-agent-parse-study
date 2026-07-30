@@ -1,0 +1,13 @@
+{
+  "target": "bauplan_lakehouse_real",
+  "study_id": "7625bb7d",
+  "study_name": "bauplan_poc_orchestrator",
+  "timestamp": "20260724_015712",
+  "models": [
+    "anthropic/claude-haiku-4-5-20251001"
+  ],
+  "cells": [
+    "cell_1_state_machine"
+  ],
+  "replications": 1
+}

@@ -1,0 +1,15 @@
+{
+  "target": "bauplan_lakehouse_real",
+  "study_id": "fe509d77",
+  "study_name": "bauplan_poc_skills_full",
+  "timestamp": "20260723_205703",
+  "models": [
+    "gemini/gemini-2.5-flash",
+    "anthropic/claude-haiku-4-5-20251001",
+    "gpt-4o-mini"
+  ],
+  "cells": [
+    "cell_1_skills_full"
+  ],
+  "replications": 1
+}
